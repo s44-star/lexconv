@@ -44,6 +44,13 @@ export default function AboutPage() {
               </Link>
               , which monitors cold storages and pharma and food warehouses.
             </p>
+            <p>
+              Alongside our commercial work, we are developing{" "}
+              <Link href="/lec" className="link">
+                LEC, the LexConv Empowerment Council
+              </Link>
+              , our institutional development initiative focused on education.
+            </p>
           </div>
         </section>
 

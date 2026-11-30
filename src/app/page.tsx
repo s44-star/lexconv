@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ProductPanel } from "@/components/ProductPanel";
 import { ThresholdTrace } from "@/components/ThresholdTrace";
 import { company } from "@/content/company";
+import { cedpCountries, iedpCountries } from "@/content/lec";
 import { products } from "@/content/products";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
@@ -82,6 +83,27 @@ export default function HomePage() {
         <p className="mt-6 max-w-[60ch] text-muted">
           More products are in development. We list a product here only once customers can use it.
         </p>
+      </section>
+
+      <section aria-labelledby="lec-heading" className="container-page mt-24">
+        <div className="grid gap-6 rounded-lg border-l-4 border-accent bg-surface p-6 sm:p-8 md:grid-cols-[1.6fr_1fr] md:items-center md:gap-12">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted">Beyond our products</p>
+            <h2 id="lec-heading" className="mt-2 text-2xl font-semibold sm:text-[1.75rem]">
+              LEC: LexConv Empowerment Council
+            </h2>
+            <p className="mt-3 max-w-[60ch] text-muted">
+              Our institutional development initiative. LEC is designing two proposed education
+              programmes: IEDP for {iedpCountries.length} small island nations and CEDP for{" "}
+              {cedpCountries.length} continental African countries.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <Link href="/lec" className="btn btn-primary">
+              About LEC
+            </Link>
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="why-heading" className="container-page mt-24">
