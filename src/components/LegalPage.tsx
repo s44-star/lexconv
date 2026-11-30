@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { company, show } from "@/content/company";
+import { company } from "@/content/company";
 import { legalNav, site } from "@/content/site";
 
 type Props = {
@@ -45,8 +45,8 @@ export function LegalPage({ title, intro, path, children }: Props) {
 export function Entities() {
   return (
     <p>
-      <strong>{company.tradeName}</strong>, {company.legalForm} and owned by {company.proprietor},
-      with its address at {show(company.address)}. We serve customers in India and in other
+      <strong>{company.tradeName}</strong>, {company.legalForm} and owned by {company.proprietor}
+      {company.address ? `, with its address at ${company.address}` : ""}. We serve customers in India and in other
       countries.
     </p>
   );

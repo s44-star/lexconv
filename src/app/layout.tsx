@@ -2,11 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { assertCompanyDetailsForProduction } from "@/content/company";
 import { site } from "@/content/site";
 import "./globals.css";
-
-assertCompanyDetailsForProduction();
 
 const instrument = Instrument_Sans({
   subsets: ["latin"],

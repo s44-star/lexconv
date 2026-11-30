@@ -5,10 +5,9 @@
  * There is no separate company in any other country. If you register one
  * later (for example a Pvt Ltd or OPC), update these details and the legal pages.
  *
- * ⚠️  Fill in every field marked `null` before going live.
- * Razorpay checks that the business name and address on the site match your KYC.
- * A production build on Vercel stops with an error while any required field is
- * still null, so the live site can never show a blank or "to be added".
+ * Fields left `null` are simply not shown on the site.
+ * Add the address before applying for Razorpay review: Razorpay checks that the
+ * business name and address on the site match your KYC.
  */
 
 export type CompanyDetails = {
@@ -35,28 +34,3 @@ export const company: CompanyDetails = {
   proprietor: "Subham Praharaj",
   address: null,
 };
-
-const PENDING = "[to be added]";
-
-/** Returns the value, or a visible placeholder in previews. */
-export function show(value: string | null): string {
-  return value ?? PENDING;
-}
-
-export function missingCompanyFields(): string[] {
-  const missing: string[] = [];
-  if (company.address === null) missing.push("address");
-  return missing;
-}
-
-/** Called from the root layout: blocks a production build with missing details. */
-export function assertCompanyDetailsForProduction(): void {
-  if (process.env.VERCEL_ENV !== "production") return;
-  const missing = missingCompanyFields();
-  if (missing.length > 0) {
-    throw new Error(
-      `Company details missing in src/content/company.ts: ${missing.join(", ")}. ` +
-        "Fill them in before deploying to production.",
-    );
-  }
-}

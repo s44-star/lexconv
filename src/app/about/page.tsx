@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
-import { company, show } from "@/content/company";
+import { company } from "@/content/company";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
@@ -89,10 +89,12 @@ export default function AboutPage() {
               <dt className="text-muted">Proprietor</dt>
               <dd className="font-medium">{company.proprietor}</dd>
             </div>
-            <div>
-              <dt className="text-muted">Address</dt>
-              <dd className="font-medium">{show(company.address)}</dd>
-            </div>
+            {company.address && (
+              <div>
+                <dt className="text-muted">Address</dt>
+                <dd className="font-medium">{company.address}</dd>
+              </div>
+            )}
             <div>
               <dt className="text-muted">E-mail</dt>
               <dd className="font-medium">

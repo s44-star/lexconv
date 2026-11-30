@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { company, show } from "@/content/company";
+import { company } from "@/content/company";
 import { legalNav, nav } from "@/content/site";
 
 export function SiteFooter() {
@@ -10,8 +10,8 @@ export function SiteFooter() {
         <div className="space-y-4">
           <p className="font-semibold">LexConv</p>
           <p className="max-w-md text-muted">
-            {company.tradeName} is {company.legalForm}, owned by {company.proprietor}. Address:{" "}
-            {show(company.address)}.
+            {company.tradeName} is {company.legalForm}, owned by {company.proprietor}.
+            {company.address && ` Address: ${company.address}.`}
           </p>
           <p>
             <a className="link" href={`mailto:${company.email}`}>
